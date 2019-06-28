@@ -28,5 +28,20 @@ memória, N e Z são os códigos de condição e ← representa uma atribuição
 
 * A memória projetada ao ser inicializada com o sinal de RESET deve conter um programa inicial de 10 instruções dos endereços 0000 a 1010. Os 6 endereços restantes da memória devem ser usados para dados do programa (variaveis a serem utilizadas). Cada grupo deverá criar um programa diferente.
 
+### Passo 5: Projeto da memória
 
+* A memória é uma matriz 4x4 de células que armazenam, cada uma, 8 bits.
+As entradas da memória são:
+- Os dados, provindos do RDM, registrador de 8 bits;
+- O endereço da célula a ser gravada os 8 bits, oriundos do REM de 4 bits;
+- Entradas de controle write e read que, sucessivamente, diterminam o momento para guardar o dado na célula e ler o dado;
+- Saída da célula escolhida para leitura, enviada para a RDM.
 
+A célula é um mecanismo a parte e chamada pela memória através da função "for" 16 vezes (4x4). Para o caso desta, é composta de:
+- 8 flipflops JK para armazenamento de 8 bits;
+- Entradas para o clock, enable e rw. Estes dois últimos seguem a seguinte lógica:
+   1. Enable ligado, mantém o valor no flipflop;
+   2. Enable desligado, habilita gravação de dado novo no flipflop;
+   3. rw desligado, não há leitura;
+   4. rw ligado, existe leitura.
+- Saída S de 8 bits para a memória e, consequentemente, para DRM.
